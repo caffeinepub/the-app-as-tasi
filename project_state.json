@@ -1,0 +1,105 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Flask-based local services booking API with user registration, service listing, service booking with OTP email notification, and OTP verification endpoints. Uses in-memory storage.",
+  "architectural_notes": [
+    "Flask REST API with in-memory dicts for users and services (no persistent DB)",
+    "OTP is generated via random.randint and sent via mock send_otp (print only, no real email)",
+    "OTP verification is a stub — any truthy OTP value passes validation"
+  ],
+  "known_issues": [
+    "OTP verification does not actually validate the OTP against the generated value — any non-empty value passes",
+    "In-memory storage means all data is lost on server restart",
+    "No authentication or authorization on any endpoint"
+  ],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Professional home services illustration showing tools like a wrench, lightbulb, and mop in a flat design style with teal and warm neutral tones (services-hero.dim_800x400.png)",
+  "existing_features": [
+    {
+      "id": "feature-build-a-multi-step-frontend-ui-for-the-service-booking-flow-1-a-registration-screen-with-name-and-email-fields-2-a-services-browse-screen-listing-all-available-services-with-their-location-3-a-booking-screen-where-a-registered-user-enters-their-email-and-selects-a-service-to-book-displaying-the-returned-otp-on-screen-4-an-otp-verification-screen-where-the-user-enters-their-email-and-otp-to-confirm-the-booking",
+      "title": "Build a multi-step frontend UI for the service booking flow: (1) A registration screen with name and email fields; (2) A services browse screen listing all available services with their location; (3) A booking screen where a registered user enters their email and selects a service to book, displaying the returned OTP on screen; (4) An OTP verification screen where the user enters their email and OTP to confirm the booking.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-a-cohesive-professional-visual-theme-across-the-entire-frontend-use-a-warm-neutral-and-deep-teal-color-palette-clean-sans-serif-typography-card-based-layouts-for-service-listings-and-clear-step-indicators-for-the-multi-step-booking-flow",
+      "title": "Apply a cohesive, professional visual theme across the entire frontend: use a warm neutral and deep teal color palette, clean sans-serif typography, card-based layouts for service listings, and clear step indicators for the multi-step booking flow.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "User registration endpoint (POST /register)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Service listing endpoint (GET /services)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Service booking endpoint with OTP generation (POST /book)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "OTP verification endpoint (POST /verify)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Implement a backend actor with persistent in-memory storage for users and services. The actor must store: users (keyed by email, with name and list of booked service IDs), a predefined list of services (Plumbing/Downtown, Electrician/Uptown, Cleaning/Midtown), and pending OTP records (keyed by email, storing the generated OTP code).",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Implement a user registration function in the backend that accepts a name and email, creates a new user record, and returns a success or error message. Return an error if the email is already registered.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Implement a get-services function in the backend that returns the full list of available services, each with an ID, name, and location.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Implement a book-service function in the backend that accepts a user email and service ID, generates a random 6-digit OTP, stores the OTP against the user's email, appends the service ID to the user's booked services, and returns the OTP in the response (simulating email delivery). Return an error if the user email or service ID is invalid.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-9",
+      "summary": "Implement an OTP verification function in the backend that accepts a user email and OTP code, validates the provided OTP against the stored OTP for that email, and returns a success or failure message. On successful verification, clear the stored OTP.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Local Services Booking API",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

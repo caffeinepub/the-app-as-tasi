@@ -1,0 +1,54 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-28T14:50:09.541Z",
+  "summary": "The diff implements all major requirements: backend actor with in-memory storage (REQ-1), registration (REQ-2), get-services (REQ-3), book-service with OTP (REQ-4), OTP verification (REQ-5), multi-step frontend UI (REQ-6), and visual theming (REQ-7). All acceptance criteria appear to be addressed. A few hallucinated features are present that were not requested.",
+  "missing_requirements": [],
+  "hallucinated_features": [
+    {
+      "description": "An uploadDocument backend function that accepts a blob reference, user email, and name, checking user existence and using blob storage mixin.",
+      "reason": "No requirement in the BuildRequest asks for document upload functionality. The requirements only cover user registration, service listing, service booking, and OTP verification.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "description": "Integration with blob-storage/Mixin and blob-storage/Storage modules included in the backend actor via include MixinStorage().",
+      "reason": "No requirement mentions blob or document storage. This is an unrequested dependency tied to the hallucinated uploadDocument feature.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "description": "InternetIdentityProvider and AuthClient integration in the frontend, wrapping the app with an identity provider and using delegation identity checks.",
+      "reason": "The BuildRequest constraint explicitly states 'No external authentication providers; use simple email-based registration only'. Wrapping the app with an Internet Identity provider contradicts this constraint, even if the anonymous actor path still works.",
+      "evidence": [
+        "frontend/src/main.tsx",
+        "frontend/src/hooks/useInternetIdentity.ts",
+        "frontend/src/hooks/useActor.ts"
+      ]
+    }
+  ],
+  "confidence": 0.82,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/BookingForm.tsx",
+    "frontend/src/components/OTPVerification.tsx",
+    "frontend/src/components/RegistrationForm.tsx",
+    "frontend/src/components/ServiceCard.tsx",
+    "frontend/src/components/ServicesList.tsx",
+    "frontend/src/components/StepIndicator.tsx",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

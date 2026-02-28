@@ -1,0 +1,50 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-build-a-multi-step-frontend-ui-for-the-service-booking-flow-1-a-registration-screen-with-name-and-email-fields-2-a-services-browse-screen-listing-all-available-services-with-their-location-3-a-booking-screen-where-a-registered-user-enters-their-email-and-selects-a-service-to-book-displaying-the-returned-otp-on-screen-4-an-otp-verification-screen-where-the-user-enters-their-email-and-otp-to-confirm-the-booking",
+      "featureTitle": "Build a multi-step frontend UI for the service booking flow: (1) A registration screen with name and email fields; (2) A services browse screen listing all available services with their location; (3) A booking screen where a registered user enters their email and selects a service to book, displaying the returned OTP on screen; (4) An OTP verification screen where the user enters their email and OTP to confirm the booking.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/BookingForm.tsx",
+        "frontend/src/components/OTPVerification.tsx",
+        "frontend/src/components/RegistrationForm.tsx",
+        "frontend/src/components/ServicesList.tsx",
+        "frontend/src/components/StepIndicator.tsx"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-apply-a-cohesive-professional-visual-theme-across-the-entire-frontend-use-a-warm-neutral-and-deep-teal-color-palette-clean-sans-serif-typography-card-based-layouts-for-service-listings-and-clear-step-indicators-for-the-multi-step-booking-flow",
+      "featureTitle": "Apply a cohesive, professional visual theme across the entire frontend: use a warm neutral and deep teal color palette, clean sans-serif typography, card-based layouts for service listings, and clear step indicators for the multi-step booking flow.",
+      "files": [
+        "frontend/src/components/ServiceCard.tsx",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

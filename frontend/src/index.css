@@ -1,0 +1,132 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+
+    /* Warm cream background */
+    --background: 0.97 0.015 80;
+    --foreground: 0.18 0.02 220;
+
+    /* Card: slightly warmer white */
+    --card: 0.99 0.008 75;
+    --card-foreground: 0.18 0.02 220;
+
+    /* Popover */
+    --popover: 0.99 0.008 75;
+    --popover-foreground: 0.18 0.02 220;
+
+    /* Deep teal primary */
+    --primary: 0.42 0.12 195;
+    --primary-foreground: 0.98 0.005 195;
+
+    /* Warm sand secondary */
+    --secondary: 0.93 0.025 75;
+    --secondary-foreground: 0.28 0.04 195;
+
+    /* Muted warm gray */
+    --muted: 0.93 0.015 75;
+    --muted-foreground: 0.52 0.02 200;
+
+    /* Teal accent */
+    --accent: 0.88 0.04 185;
+    --accent-foreground: 0.28 0.1 195;
+
+    /* Destructive */
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+
+    /* Borders */
+    --border: 0.88 0.02 80;
+    --input: 0.88 0.02 80;
+    --ring: 0.42 0.12 195;
+
+    /* Success */
+    --success: 0.55 0.15 155;
+    --success-foreground: 0.98 0.005 155;
+
+    /* Warning */
+    --warning: 0.72 0.18 65;
+    --warning-foreground: 0.18 0.04 65;
+
+    /* Charts */
+    --chart-1: 0.42 0.12 195;
+    --chart-2: 0.6 0.118 184.704;
+    --chart-3: 0.398 0.07 227.392;
+    --chart-4: 0.828 0.189 84.429;
+    --chart-5: 0.769 0.188 70.08;
+
+    /* Sidebar */
+    --sidebar: 0.99 0.008 75;
+    --sidebar-foreground: 0.18 0.02 220;
+    --sidebar-primary: 0.42 0.12 195;
+    --sidebar-primary-foreground: 0.98 0.005 195;
+    --sidebar-accent: 0.88 0.04 185;
+    --sidebar-accent-foreground: 0.28 0.1 195;
+    --sidebar-border: 0.88 0.02 80;
+    --sidebar-ring: 0.42 0.12 195;
+  }
+
+  .dark {
+    --background: 0.14 0.02 220;
+    --foreground: 0.95 0.01 80;
+
+    --card: 0.19 0.025 215;
+    --card-foreground: 0.95 0.01 80;
+
+    --popover: 0.22 0.025 215;
+    --popover-foreground: 0.95 0.01 80;
+
+    --primary: 0.62 0.14 190;
+    --primary-foreground: 0.12 0.02 220;
+
+    --secondary: 0.25 0.03 215;
+    --secondary-foreground: 0.9 0.01 80;
+
+    --muted: 0.25 0.03 215;
+    --muted-foreground: 0.65 0.02 200;
+
+    --accent: 0.3 0.06 195;
+    --accent-foreground: 0.85 0.05 185;
+
+    --destructive: 0.704 0.191 22.216;
+    --destructive-foreground: 0.205 0 0;
+
+    --border: 1 0 0 / 10%;
+    --input: 1 0 0 / 15%;
+    --ring: 0.62 0.14 190;
+
+    --success: 0.65 0.15 155;
+    --success-foreground: 0.12 0.02 155;
+
+    --warning: 0.75 0.18 65;
+    --warning-foreground: 0.12 0.02 65;
+
+    --chart-1: 0.62 0.14 190;
+    --chart-2: 0.696 0.17 162.48;
+    --chart-3: 0.769 0.188 70.08;
+    --chart-4: 0.627 0.265 303.9;
+    --chart-5: 0.645 0.246 16.439;
+
+    --sidebar: 0.19 0.025 215;
+    --sidebar-foreground: 0.95 0.01 80;
+    --sidebar-primary: 0.62 0.14 190;
+    --sidebar-primary-foreground: 0.12 0.02 220;
+    --sidebar-accent: 0.3 0.06 195;
+    --sidebar-accent-foreground: 0.85 0.05 185;
+    --sidebar-border: 1 0 0 / 10%;
+    --sidebar-ring: 0.62 0.14 190;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+}

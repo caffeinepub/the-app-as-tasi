@@ -1,0 +1,12 @@
+{
+  "frontend/src/index.css": "Global styles with a warm cream + deep teal OKLCH color system, Inter/Plus Jakarta Sans fonts, and custom success/warning tokens for both light and dark modes.",
+  "frontend/tailwind.config.js": "Extended Tailwind config with custom font families (Inter, Plus Jakarta Sans), teal shadow utilities, card shadows, fade/slide animations, and additional border-radius tokens.",
+  "frontend/src/hooks/useQueries.ts": "React Query hooks for all backend operations: getServices (query), registerUser, bookService, and verifyOTP (mutations) with proper actor initialization guards.",
+  "frontend/src/components/StepIndicator.tsx": "Visual 4-step progress indicator showing completed (checkmark), active (highlighted + scaled), and upcoming steps with connecting lines.",
+  "frontend/src/components/ServiceCard.tsx": "Reusable service card with dynamic icons (Wrench/Zap/Sparkles), color-coded location badges, and selectable/selected states with teal ring highlight.",
+  "frontend/src/components/RegistrationForm.tsx": "Registration form with name/email inputs, loading state, success/error alerts, and a continue button that appears after successful registration.",
+  "frontend/src/components/ServicesList.tsx": "Services browse screen that fetches and displays all services as cards with skeleton loading, error retry, and a proceed-to-booking button.",
+  "frontend/src/components/BookingForm.tsx": "Booking form with email input, selectable service cards, OTP display panel after successful booking, and error handling for invalid user/service.",
+  "frontend/src/components/OTPVerification.tsx": "OTP verification form with email and 6-digit code inputs, success celebration state with restart option, and exact-match error feedback from the backend.",
+  "frontend/src/App.tsx": "Main app shell with sticky header, hero image, 4-step booking flow state machine, step indicator, back navigation, and branded footer."
+}

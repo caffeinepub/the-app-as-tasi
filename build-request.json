@@ -1,0 +1,159 @@
+{
+  "kind": "build_request",
+  "title": "Local Services Booking App",
+  "projectName": "ServiceBook",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Implement a backend actor with persistent in-memory storage for users and services. The actor must store: users (keyed by email, with name and list of booked service IDs), a predefined list of services (Plumbing/Downtown, Electrician/Uptown, Cleaning/Midtown), and pending OTP records (keyed by email, storing the generated OTP code).",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "users = {}",
+          "services = [",
+          "In-memory storage for users and services"
+        ]
+      },
+      "acceptanceCriteria": [
+        "User records persist across calls within a session and include name and booked service IDs",
+        "Three default services exist: Plumbing (Downtown), Electrician (Uptown), Cleaning (Midtown)",
+        "Pending OTP records are stored per user email"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement a user registration function in the backend that accepts a name and email, creates a new user record, and returns a success or error message. Return an error if the email is already registered.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "@app.route('/register', methods=['POST'])",
+          "users[data['email']] = {'name': data['name'], 'services_booked': []}"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Calling register with a new email creates a user record with that name and an empty bookings list",
+        "Calling register with an already-registered email returns an error message",
+        "Returns a success message on successful registration"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Implement a get-services function in the backend that returns the full list of available services, each with an ID, name, and location.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "@app.route('/services', methods=['GET'])",
+          "return jsonify(services), 200"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Returns all services with id, name, and location fields",
+        "Returns at least the three default services"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Implement a book-service function in the backend that accepts a user email and service ID, generates a random 6-digit OTP, stores the OTP against the user's email, appends the service ID to the user's booked services, and returns the OTP in the response (simulating email delivery). Return an error if the user email or service ID is invalid.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "otp = random.randint(100000, 999999)",
+          "users[user_email]['services_booked'].append(service_id)",
+          "return jsonify({\"message\": \"Service booked! Check your email for OTP.\", \"otp\": otp})"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Returns a 6-digit OTP in the response for a valid user email and service ID",
+        "The service ID is appended to the user's booked list",
+        "The generated OTP is stored server-side associated with the user's email",
+        "Returns an error message for an unregistered email or non-existent service ID"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Implement an OTP verification function in the backend that accepts a user email and OTP code, validates the provided OTP against the stored OTP for that email, and returns a success or failure message. On successful verification, clear the stored OTP.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "@app.route('/verify', methods=['POST'])",
+          "if otp:  # In a real scenario, you would validate the OTP"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Returns success only when the provided OTP exactly matches the stored OTP for that email",
+        "Returns a failure message when the OTP does not match or no OTP exists for the email",
+        "Clears the stored OTP after successful verification"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Build a multi-step frontend UI for the service booking flow: (1) A registration screen with name and email fields; (2) A services browse screen listing all available services with their location; (3) A booking screen where a registered user enters their email and selects a service to book, displaying the returned OTP on screen; (4) An OTP verification screen where the user enters their email and OTP to confirm the booking.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "/register",
+          "/services",
+          "/book",
+          "/verify"
+        ]
+      },
+      "acceptanceCriteria": [
+        "User can register by entering a name and email; success and error states are shown",
+        "Available services are listed with name and location",
+        "User can book a service by entering their email and selecting a service; the OTP is displayed on screen after booking",
+        "User can enter the OTP to verify; success and failure states are shown"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Apply a cohesive, professional visual theme across the entire frontend: use a warm neutral and deep teal color palette, clean sans-serif typography, card-based layouts for service listings, and clear step indicators for the multi-step booking flow.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All screens share consistent colors, typography, and spacing",
+        "Service listings use card components",
+        "Multi-step booking flow has clear visual step indicators"
+      ]
+    }
+  ],
+  "constraints": [
+    "OTP must be validated against the server-stored value — do not accept any non-empty string as valid",
+    "Email sending is not supported; display the OTP directly in the UI as a simulation",
+    "No external authentication providers; use simple email-based registration only"
+  ],
+  "nonGoals": [
+    "Real email delivery via SMTP or any email service",
+    "Persistent database storage across canister upgrades (in-memory is sufficient)",
+    "Authentication/authorization or session tokens",
+    "Admin panel or service management UI"
+  ],
+  "imageRequirements": {
+    "required": [
+      "Professional home services illustration showing tools like a wrench, lightbulb, and mop in a flat design style with teal and warm neutral tones (services-hero.dim_800x400.png)"
+    ],
+    "edits": []
+  }
+}

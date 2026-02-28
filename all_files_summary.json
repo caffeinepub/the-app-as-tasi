@@ -1,0 +1,21 @@
+{
+  "backend/main.mo": "Motoko actor implementing a local services booking backend with user registration, service listing, OTP-based booking confirmation, OTP verification, and document upload via blob storage mixin.",
+  "feature_evidence.json": "Feature evidence report mapping two implemented features (multi-step booking UI and visual theme) to their source files, components, and test IDs.",
+  "frontend-file-summaries.txt": "JSON document containing one-line summaries for each frontend source file, describing their purpose and key implementation details.",
+  "frontend/index.css": "Tailwind base stylesheet defining OKLCH CSS custom properties for light and dark color themes including background, foreground, primary, and chart tokens.",
+  "frontend/index.html": "Minimal HTML entry point that mounts the React app into a root div and loads the main TypeScript module.",
+  "frontend/src/App.tsx": "Main app shell managing a 4-step booking flow state machine with a sticky header, hero image, step indicator, and back navigation between Registration, Services, Booking, and OTP Verification screens.",
+  "frontend/src/components/BookingForm.tsx": "Booking form component that lets users enter their email, select a service from fetched cards, submit a booking to receive an OTP, and proceed to verification.",
+  "frontend/src/components/OTPVerification.tsx": "OTP verification form that accepts email and a 6-digit code, calls the verify mutation, and shows a success celebration state or error feedback from the backend.",
+  "frontend/src/components/RegistrationForm.tsx": "A React form component that collects name and email to register a new user via the `useRegisterUser` mutation, displaying loading, error, and success states with a continue button on success.",
+  "frontend/src/components/ServiceCard.tsx": "Displays a single service as a styled card with an icon, name, and location badge; supports selectable/selected visual states and an optional click handler.",
+  "frontend/src/components/ServicesList.tsx": "Fetches and renders a list of ServiceCard components using `useGetServices`, showing skeleton loaders, an error/retry state, and a 'Book a Service' button on success.",
+  "frontend/src/components/StepIndicator.tsx": "Renders a horizontal multi-step progress indicator with four named steps, visually distinguishing completed, active, and upcoming steps using icons and connector lines.",
+  "frontend/src/hooks/useActor.ts": "A hook that creates and caches an ICP actor (anonymous or authenticated) via React Query, and invalidates dependent queries whenever the actor or identity changes.",
+  "frontend/src/hooks/useInternetIdentity.ts": "Provides an `InternetIdentityProvider` and `useInternetIdentity` hook that manage Internet Identity authentication state (login, logout, identity persistence) using `@dfinity/auth-client`.",
+  "frontend/src/hooks/useQueries.ts": "Defines React Query hooks for backend interactions: fetching services, and mutations for registering a user, booking a service, and verifying an OTP.",
+  "frontend/src/index.css": "Global stylesheet that imports fonts, sets up Tailwind directives, and defines CSS custom properties for the design system's color tokens in both light and dark modes.",
+  "frontend/src/main.tsx": "Application entry point that mounts the React app wrapped with `QueryClientProvider` and `InternetIdentityProvider`.",
+  "frontend/tailwind.config.js": "Tailwind CSS configuration for the frontend, extending the default theme with custom fonts (Inter, Plus Jakarta Sans), oklch-based color tokens, border radii, box shadows, and enabling dark mode, typography, container queries, and animation plugins.",
+  "project_state.json": "Tracks the current project state including architecture notes, known issues, existing implemented features, and pending new feature requests (AR-1 through AR-6+) for a Flask-based local services booking API with a multi-step frontend UI."
+}

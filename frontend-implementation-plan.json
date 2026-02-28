@@ -1,0 +1,75 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Local Services Booking App Frontend Implementation",
+  "requirements": [
+    {
+      "id": "REQ-6",
+      "summary": "Build multi-step frontend UI for service booking flow with registration, services browse, booking, and OTP verification screens",
+      "acceptanceCriteria": [
+        "User can register by entering a name and email; success and error states are shown",
+        "Available services are listed with name and location",
+        "User can book a service by entering their email and selecting a service; the OTP is displayed on screen after booking",
+        "User can enter the OTP to verify; success and failure states are shown"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Replace the current App component with a multi-step booking flow that manages four sequential steps: registration, services browsing, service booking, and OTP verification. Implement step state management and navigation between steps. Display the generated image frontend/public/assets/generated/services-hero.dim_800x400.png as a hero section at the top of the app."
+        },
+        {
+          "path": "frontend/src/components/RegistrationForm.tsx",
+          "operation": "create",
+          "description": "Create a registration form component with name and email input fields. Call backend.registerUser() on form submission. Display success message on successful registration and error message if email is already registered. Include a button to proceed to the next step on success."
+        },
+        {
+          "path": "frontend/src/components/ServicesList.tsx",
+          "operation": "create",
+          "description": "Create a services list component that calls backend.getServices() on mount and displays all services in a card-based layout. Each service card shows the service name and location. Include a button to proceed to the booking step."
+        },
+        {
+          "path": "frontend/src/components/BookingForm.tsx",
+          "operation": "create",
+          "description": "Create a booking form component with email input and service selection dropdown. Call backend.bookService() with the selected service ID and email. Display the returned OTP prominently on screen after successful booking (simulating email delivery). Show error messages for invalid email or service ID. Include a button to proceed to OTP verification."
+        },
+        {
+          "path": "frontend/src/components/OTPVerification.tsx",
+          "operation": "create",
+          "description": "Create an OTP verification component with email and OTP code input fields. Call backend.verifyOTP() on form submission. Display success message when OTP is verified correctly and failure message when OTP does not match or no OTP exists. Include a button to restart the flow on success."
+        },
+        {
+          "path": "frontend/src/components/StepIndicator.tsx",
+          "operation": "create",
+          "description": "Create a step indicator component that visually displays the current step (1-4) in the booking flow with labels: Registration, Browse Services, Book Service, Verify OTP. Highlight the current active step and show completed steps with a visual indicator."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Apply cohesive professional visual theme with warm neutral and deep teal colors, clean typography, card-based layouts, and step indicators",
+      "acceptanceCriteria": [
+        "All screens share consistent colors, typography, and spacing",
+        "Service listings use card components",
+        "Multi-step booking flow has clear visual step indicators"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Define CSS custom properties for the warm neutral and deep teal color palette. Apply clean sans-serif typography styles globally. Ensure consistent spacing and styling across all components."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend the Tailwind theme with custom color definitions for warm neutral tones (cream, beige) and deep teal shades. Configure typography with clean sans-serif font family. Set up consistent spacing and border radius values for card-based layouts."
+        },
+        {
+          "path": "frontend/src/components/ServiceCard.tsx",
+          "operation": "create",
+          "description": "Create a reusable service card component that displays service name and location with the defined color palette, rounded corners, shadow effects, and consistent padding. This card component will be used in the ServicesList component."
+        }
+      ]
+    }
+  ]
+}
